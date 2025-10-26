@@ -1,0 +1,25 @@
+---
+- name: Configure Web Server
+  hosts: webservers
+  become: yes
+  tasks:
+    - name: Update all packages
+      yum:
+        name: "*"
+        state: latest
+
+    - name: Install Apache
+      yum:
+        name: httpd
+        state: present
+
+    - name: Start Apache service
+      service:
+        name: httpd
+        state: started
+        enabled: true
+
+    - name: Create a simple HTML page
+      copy:
+        dest: /var/www/html/index.html
+
